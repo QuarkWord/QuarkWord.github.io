@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>QuarkWord — Publishing on Java and Quarkus</title>
+	<meta name="description" content="QuarkWord is an open-source reimplementation of WordPress 7.1.3 in Java on Quarkus, compatible with the WordPress REST API. In development; not released yet.">
+	<link rel="canonical" href="https://quarkword.org/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="QuarkWord">
+	<meta property="og:title" content="QuarkWord">
+	<meta property="og:description" content="Publishing on Java and Quarkus: a REST API compatible with WordPress's, the block editor as the admin, Keycloak sign-in, PostgreSQL or MySQL. In development.">
+	<meta property="og:url" content="https://quarkword.org/">
+	<meta property="og:image" content="https://quarkword.org/assets/og-banner.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="QuarkWord — publishing on Java and Quarkus.">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="QuarkWord">
+	<meta name="twitter:description" content="Publishing on Java and Quarkus: a REST API compatible with WordPress's, the block editor as the admin, Keycloak sign-in, PostgreSQL or MySQL. In development.">
+	<meta name="twitter:image" content="https://quarkword.org/assets/og-banner.png">
+	<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#12161d" media="(prefers-color-scheme: dark)">
+	<link rel="icon" type="image/svg+xml" href="assets/quarkword-mark.svg">
+	<link rel="icon" href="favicon.ico" sizes="32x32">
+	<link rel="icon" type="image/png" href="assets/favicon-16x16.png" sizes="16x16">
+	<link rel="icon" type="image/png" href="assets/favicon-32x32.png" sizes="32x32">
+	<link rel="icon" type="image/png" href="assets/android-chrome-192x192.png" sizes="192x192">
+	<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+	<link rel="manifest" href="site.webmanifest">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareSourceCode",
+		"name": "QuarkWord",
+		"description": "An open-source reimplementation of WordPress 7.1.3 in Java on Quarkus. In development.",
+		"url": "https://quarkword.org/",
+		"codeRepository": "https://github.com/QuarkWord/quarkword",
+		"license": "https://www.apache.org/licenses/LICENSE-2.0",
+		"programmingLanguage": "Java"
+	}
+	</script>
+	<link rel="stylesheet" href="assets/css/main.css">
+	<script>
+		(function () {
+			try {
+				var s = localStorage.getItem("pha-color-scheme");
+				if (s === "light" || s === "dark") document.documentElement.dataset.theme = s;
+			} catch (e) {}
+		})();
+	</script>
+	<script src="assets/js/theme.js" defer></script>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+	<button class="theme-toggle" id="theme-toggle" type="button" hidden>
+		<svg class="icon-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M 12 3 a 9 9 0 0 1 0 18 Z" fill="currentColor" stroke="none"/></svg>
+		<svg class="icon-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+		<svg class="icon-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+	</button>
+	<header class="hero">
+		<div class="hero-brand">
+			<svg class="hero-mark" viewBox="0 0 128 128" width="96" height="96" aria-hidden="true" focusable="false"><path class="ink" d="M 71.6 93.5 A 38 38 0 1 1 93.5 71.6" stroke-width="13"/><path class="nib" fill-rule="evenodd" transform="translate(90 90) rotate(-45)" d="M -11 -24 Q -11 -30 -5 -30 L 5 -30 Q 11 -30 11 -24 L 11 -8 C 11 6 4 18 0 30 C -4 18 -11 6 -11 -8 Z M -1.1 -3.57 A 3.6 3.6 0 1 1 1.1 -3.57 L 1.1 20 L -1.1 20 Z"/></svg>
+			<h1 class="hero-title">Quark<span class="word">Word</span></h1>
+		</div>
+		<p class="hero-tagline">Publishing on Java and Quarkus, with the editor and the API your writers and tools already know.</p>
+		<p class="hero-intro">QuarkWord is an open-source reimplementation of WordPress 7.1.3 in Java&nbsp;21 on Quarkus. It serves a REST API compatible with WordPress’s (<code>/wp/v2</code>), runs the block editor as its admin, signs users in through Keycloak, and imports WordPress export files. It is a new codebase, not a port: every feature is its own Quarkus extension or plain Java library.</p>
+		<p class="hero-links">
+			<a class="button button--primary" href="https://github.com/QuarkWord/quarkword">View on GitHub</a>
+			<a class="button" href="#status-title">What works today</a>
+			<a class="button" href="https://github.com/QuarkWord/quarkword/blob/main/CONTRIBUTING.md">Contribute</a>
+		</p>
+	</header>
+	<aside class="notice" aria-label="Development status">
+		<div>
+			<p><strong>In development. Not released.</strong> There is no 1.0 and nothing is published to Maven Central yet; to try QuarkWord you build it from source. Modules, configuration and APIs can change at any time. Do not run a site you depend on with it yet.</p>
+		</div>
+	</aside>
+	<main id="main">
+		<section class="section" aria-labelledby="why-title">
+			<h2 class="section-title" id="why-title">Why Java and Quarkus</h2>
+			<p class="section-note">The publishing model people know, deployed the way Java services are deployed.</p>
+			<ul class="reasons">
+				<li>
+					<h3>One process to run</h3>
+					<p>A QuarkWord site is a Quarkus application: one JVM, or one native executable, beside your database and Keycloak. No other runtime to install.</p>
+				</li>
+				<li>
+					<h3>PostgreSQL and MySQL</h3>
+					<p>Both databases are first-class. Every persistence feature is tested against both in CI.</p>
+				</li>
+				<li>
+					<h3>Keycloak for identity</h3>
+					<p>Sign-in is OpenID Connect. Users moved from an existing site keep their passwords: a Keycloak provider checks the old hash once, then Keycloak re-hashes it.</p>
+				</li>
+				<li>
+					<h3>Container-friendly</h3>
+					<p>Quarkus configuration and environment variables, quick start-up, media on a filesystem or in S3-compatible storage. Native executables are built and tested in CI.</p>
+				</li>
+				<li>
+					<h3>Take only what you need</h3>
+					<p>Each feature is an optional extension. Add posts, media or the REST API to your own Quarkus application, or switch features per site in a multisite network.</p>
+				</li>
+				<li>
+					<h3>Compared with the real thing</h3>
+					<p>Tests run the same requests against a pinned WordPress 7.1.3 install and compare the answers: REST responses, rendered blocks, imports and text formatting.</p>
+				</li>
+			</ul>
+		</section>
+		<section class="section" aria-labelledby="status-title">
+			<h2 class="section-title" id="status-title">What works today</h2>
+			<p class="section-note">All of it is in development. “Built” means it is on the main branch and covered by tests, not that it is released.</p>
+			<ul class="status">
+				<li>
+					<span class="chip" data-status="built">built</span>
+					<div>
+						<h3>REST API</h3>
+						<p>The <code>/wp-json/</code> index and <code>wp/v2</code> routes for posts, pages, custom types, revisions and autosaves, media, taxonomies and terms, users, settings, search, block types, patterns and the block renderer, with the same errors, headers, <code>_fields</code>, <code>_links</code> and <code>_embed</code>.</p>
+					</div>
+				</li>
+				<li>
+					<span class="chip" data-status="built">built</span>
+					<div>
+						<h3>Block editor admin</h3>
+						<p>The Gutenberg editor served under <code>/wp-admin/</code>, with posts, pages and media lists, trash and restore, and an import screen, all over the REST API.</p>
+					</div>
+				</li>
+				<li>
+					<span class="chip" data-status="built">built</span>
+					<div>
+						<h3>Content and sites</h3>
+						<p>Posts, pages, categories, tags and custom taxonomies, revisions, scheduled publishing, roles and capabilities, and multisite networks resolved by domain, subdomain or path.</p>
+					</div>
+				</li>
+				<li>
+					<span class="chip" data-status="built">built</span>
+					<div>
+						<h3>Media</h3>
+						<p>Uploads with generated image sizes, stored on a filesystem or in S3. Images processed with the JDK’s ImageIO or with libvips (JPEG, PNG, WebP, AVIF, GIF; HEIC converted to JPEG).</p>
+					</div>
+				</li>
+				<li>
+					<span class="chip" data-status="built">built</span>
+					<div>
+						<h3>Public pages</h3>
+						<p>Permalinks and rewrite rules, canonical and old-slug redirects, previews, password-protected posts, and block content rendered with the core blocks.</p>
+					</div>
+				</li>
+				<li>
+					<span class="chip" data-status="built">built</span>
+					<div>
+						<h3>Moving a site over</h3>
+						<p>WXR export import as a resumable background job, with authors, terms, posts and attachments; users imported into Keycloak with their existing password hashes.</p>
+					</div>
+				</li>
+				<li>
+					<span class="chip" data-status="in-progress">in progress</span>
+					<div>
+						<h3>Themes</h3>
+						<p>A theme engine on Qute templates. Until a theme is installed, public pages use a minimal built-in page.</p>
+					</div>
+				</li>
+				<li>
+					<span class="chip" data-status="later">later</span>
+					<div>
+						<h3>After a first release</h3>
+						<p>Comments, feeds, sitemaps, full-text search, menus and a lighter admin built with HTMX are planned, not started.</p>
+					</div>
+				</li>
+			</ul>
+		</section>
+		<section class="section" aria-labelledby="parts-title">
+			<h2 class="section-title" id="parts-title">The parts</h2>
+			<p class="section-note">QuarkWord is split across repositories so that each part keeps the licence it needs.</p>
+			<ul class="card-grid">
+				<li class="card">
+					<a class="card-link" href="https://github.com/QuarkWord/quarkword">
+						<span class="card-name">quarkword</span>
+						<span class="card-desc">The Quarkus extensions, the plain Java libraries (block parser, HTML sanitizer, WXR reader, PHP date and serialize formats), the BOM and the integration tests.</span>
+						<span class="card-meta">Apache-2.0</span>
+					</a>
+				</li>
+				<li class="card">
+					<a class="card-link" href="https://github.com/QuarkWord/quarkword-admin-gutenberg">
+						<span class="card-name">quarkword-admin-gutenberg</span>
+						<span class="card-desc">The admin: a Quarkus extension that serves the block editor and the admin screens, talking to the REST API.</span>
+						<span class="card-meta">GPL-2.0-or-later</span>
+					</a>
+				</li>
+				<li class="card">
+					<a class="card-link" href="https://github.com/QuarkWord/quarkword-keycloak">
+						<span class="card-name">quarkword-keycloak</span>
+						<span class="card-desc">Keycloak providers. The first verifies WordPress password hashes, so moved users sign in with the password they already have.</span>
+						<span class="card-meta">Apache-2.0</span>
+					</a>
+				</li>
+				<li class="card">
+					<a class="card-link" href="https://github.com/QuarkWord/quarkword-themes">
+						<span class="card-name">quarkword-themes</span>
+						<span class="card-desc">The GPL artifacts: the core block data used at run time today, and the themes later.</span>
+						<span class="card-meta">GPL-2.0-or-later</span>
+					</a>
+				</li>
+				<li class="card">
+					<a class="card-link" href="https://github.com/SiteNetSoft/quarkus-libvips">
+						<span class="card-name">quarkus-libvips</span>
+						<span class="card-desc">Image processing with libvips through Java’s Foreign Function &amp; Memory API, in JVM and native mode. Used by QuarkWord’s media, usable on its own.</span>
+						<span class="card-meta">Apache-2.0 · SiteNetSoft</span>
+					</a>
+				</li>
+			</ul>
+		</section>
+		<section class="section" aria-labelledby="involved-title">
+			<h2 class="section-title" id="involved-title">Follow or contribute</h2>
+			<div class="contribute">
+				<div>
+					<p>Development happens in the open on GitHub. Watch <a href="https://github.com/QuarkWord/quarkword">QuarkWord/quarkword</a> to follow it, and use its <a href="https://github.com/QuarkWord/quarkword/issues">issues</a> for questions and bug reports.</p>
+					<p>Before a pull request, read <a href="https://github.com/QuarkWord/quarkword/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. In short:</p>
+					<ul>
+						<li>JDK 21 or newer, Maven 3.9 or newer, and Docker or Podman for the database tests.</li>
+						<li>Conventional Commits, formatted with <code>mvn spotless:apply</code>.</li>
+						<li>Original code only: WordPress may be read to understand behaviour, never translated or copied.</li>
+					</ul>
+				</div>
+				<div>
+					<h3>Build from source</h3>
+					<pre><code>git clone https://github.com/QuarkWord/quarkword.git
+cd quarkword
+mvn verify</code></pre>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<p>QuarkWord is open source: the core under the Apache License 2.0, the admin and themes under GPL v2 or later.</p>
+		<p>QuarkWord is an independent project. It is not affiliated with, endorsed by or sponsored by the WordPress Foundation or Automattic. WordPress is a registered trademark of the WordPress Foundation.</p>
+		<p><a href="https://github.com/QuarkWord">GitHub</a> · <a href="https://github.com/QuarkWord/quarkword/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://sitenetsoft.org/">sitenetsoft.org</a></p>
+	</footer>
+</body>
+</html>

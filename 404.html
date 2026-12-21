@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Page not found — QuarkWord</title>
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#12161d" media="(prefers-color-scheme: dark)">
+	<link rel="icon" type="image/svg+xml" href="/assets/quarkword-mark.svg">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<script>
+		(function () {
+			try {
+				var s = localStorage.getItem("pha-color-scheme");
+				if (s === "light" || s === "dark") document.documentElement.dataset.theme = s;
+			} catch (e) {}
+		})();
+	</script>
+	<script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+	<button class="theme-toggle" id="theme-toggle" type="button" hidden>
+		<svg class="icon-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M 12 3 a 9 9 0 0 1 0 18 Z" fill="currentColor" stroke="none"/></svg>
+		<svg class="icon-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+		<svg class="icon-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+	</button>
+	<main class="hero" id="main">
+		<div class="hero-brand">
+			<a href="/" aria-label="QuarkWord home"><svg class="hero-mark" viewBox="0 0 128 128" width="96" height="96" aria-hidden="true" focusable="false"><path class="ink" d="M 71.6 93.5 A 38 38 0 1 1 93.5 71.6" stroke-width="13"/><path class="nib" fill-rule="evenodd" transform="translate(90 90) rotate(-45)" d="M -11 -24 Q -11 -30 -5 -30 L 5 -30 Q 11 -30 11 -24 L 11 -8 C 11 6 4 18 0 30 C -4 18 -11 6 -11 -8 Z M -1.1 -3.57 A 3.6 3.6 0 1 1 1.1 -3.57 L 1.1 20 L -1.1 20 Z"/></svg></a>
+			<h1 class="hero-title">404</h1>
+		</div>
+		<p class="hero-tagline">Page not found.</p>
+		<p class="hero-intro">Nothing has been written at this address yet.</p>
+		<p class="hero-links"><a class="button" href="/">Back to quarkword.org</a></p>
+	</main>
+	<footer class="site-footer">
+		<p>WordPress is a registered trademark of the WordPress Foundation. QuarkWord is not affiliated with, endorsed by or sponsored by the WordPress Foundation or Automattic.</p>
+		<p><a href="https://github.com/QuarkWord">GitHub</a></p>
+	</footer>
+</body>
+</html>
